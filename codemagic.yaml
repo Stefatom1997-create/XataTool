@@ -2,7 +2,7 @@ workflows:
   trollstore-ipa:
     name: Build TrollStore IPA
     max_build_duration: 15
-    instance_type: mac_mini_m2
+    instance_type: mac_pro
     scripts:
       - name: Install xcodegen & ldid
         script: |
