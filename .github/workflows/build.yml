@@ -12,14 +12,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install xcodegen & ldid
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
+      - name: Download xcodegen & ldid (Fast)
         run: |
-          brew install xcodegen ldid
+          curl -L https://github.com -o xcodegen.zip
+          unzip -q xcodegen.zip
+          chmod +x xcodegen/bin/xcodegen
+          curl -L https://github.com -o ldid
+          chmod +x ldid
 
       - name: Generate Xcode project
-        run: xcodegen generate
+        run: ./xcodegen/bin/xcodegen generate
 
       - name: Build unsigned app
         run: |
@@ -36,7 +38,7 @@ jobs:
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/XataTool.app Payload/
-          ldid -Sentitlements.plist Payload/XataTool.app/XataTool
+          ./ldid -Sentitlements.plist Payload/XataTool.app/XataTool
           zip -vr XataTool.ipa Payload
 
       - name: Upload IPA Artifact
